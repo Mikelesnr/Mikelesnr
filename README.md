@@ -31,20 +31,23 @@ I'm a fullstack engineer with 3+ years of experience shipping production applica
 ### 🏗️ Aligned Surveyors Project Management Platform (client, live)
 
 - **Live:** [alignedsurveyors.co.zw](https://alignedsurveyors.co.zw/)
+- **Code:** [github.com/Mikelesnr/aligned-surveyors](https://github.com/Mikelesnr/aligned-surveyors)
 - **Stack:** Laravel, Inertia.js, React, JavaScript, Tailwind CSS, WebSockets, WebRTC, Gemini API
 - **What it does:** An internal project management and collaboration system for a surveying company, built with Laravel from the start. It includes real-time group chat over WebSockets, peer-to-peer video calls with WebRTC, and a database-aware Gemini assistant that reads project records to give analytics and support without page reloads.
 
-### 🌿 PHDS Platform (client, near completion)
+### 🌿 PHDS Platform (client, pre-production / staging)
 
+- **Staging / Test:** [phds-site.onrender.com](https://phds-site.onrender.com/)
+- **Code:** [github.com/Mikelesnr/phds-site](https://github.com/Mikelesnr/phds-site)
 - **Stack:** Laravel, React, Inertia, TypeScript, Reverb, M-Pesa, Gemini RAG, Docker on Render
-- **What it does:** An organisation platform built to publish content, run campaigns, take mobile-money payments, and let staff collaborate securely. Features include blogs and campaign creation with a back office, M-Pesa payments, a RAG chatbot that answers from site content, and real-time team chat with end-to-end encryption. Blog publishing and payments are idempotent, access is role-based, and deployment is managed via Docker.
+- **What it does:** An organisation platform built to publish content, run campaigns, take mobile-money payments, and let staff collaborate securely with low server load and hosting costs. Features include a CMS with blogs that can be linked to campaigns, externally hosted blog images and videos to keep server load and cost low, M-Pesa payments, a RAG chatbot that answers from site content, and real-time chat with end-to-end encryption. Blog publishing and payments are idempotent, access is role-based, and deployment is managed via Docker.
 
 ### 🧾 Mom & Pop POS (my own SaaS, pre-launch)
 
 - **Live:** [mompop.online](https://mompop.online)
 - **Code:** [github.com/Mikelesnr/mom-popPOS](https://github.com/Mikelesnr/mom-popPOS)
-- **Stack:** Laravel, React, offline-first sync
-- **What it does:** An offline-first point-of-sale platform for shops, bars and restaurants in Zimbabwe and the SADC region. It keeps processing sales when the network drops, then reconciles and syncs every till at cash-up. Built on core business system principles: reliable transactions, cash reconciliation, multi-tenant data separation, a five-tier role hierarchy, and shift-based variance auditing.
+- **Stack:** Laravel, React, Inertia.js, IndexedDB (`Dexie.js`), WebRTC (STUN/TURN), Redis
+- **What it does:** A multi-tenant, offline-first point-of-sale PWA for shops, bars and restaurants, responsive for mobile and whatever hardware users have, with no single point of failure like one machine acting as the server—all devices have equal access to data. Requires internet to log in, then allows sales offline using IndexedDB, with a background sync at regular intervals plus a manual sync button to the server. WebRTC with STUN and TURN servers syncs IndexedDB in real time across devices running the app on the same Wi-Fi, lets staff log out and log into any device while still seeing their unsynced table on the same physical Wi-Fi, and routes kitchen and bar printing over WebRTC (each device can have its own printer, with kitchen devices printing kitchen service slips and bar devices printing bar slips). The server acts as a data relay using Redis for caching, pushing payloads so they can be streamed into the database while clients get instant success messages; it is idempotent with UUIDs created on the frontend to check if orders and tables exist in the database so stock is not deducted twice. Only closed tables sync to the backend so table state does not have to be managed on the back, while managers can view and manage live tables from any machine in the shop. Includes cash-up split by payment type with an X slip for all staff and a Z slip for the whole shop, handles unpaid bills recorded on cash-up, lets managers defer unpaid tables so they can do cash-up with deferred bills kept in the database until closed by managers when the customer pays, includes wastage (such as wasting a flat beer) counted in Cost of Sales and shown on the audit page, provides an audit page showing shortages and staff on duty when stock went missing, and displays a Cost of Sales percentage graph over a period with two lines: Cost of Sales before stock count and Cost of Sales after stock count.
 
 ### 🏨 Summit Guesthouse (client, live, rebuilt)
 
